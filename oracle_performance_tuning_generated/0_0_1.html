@@ -28,6 +28,7 @@ FROM (
             WHERE  i.Compression='DISABLED'
             AND    i.Distinct_Keys > 0
             AND i.Num_Rows/DECODE(i.Distinct_Keys,0,1,i.Distinct_Keys) > :P1
+           AND     Col_Lens.Avg_Col_Len > :P2
           ) i
-WHERE MBytes > :P2
-ORDER BY NVL(Avg_Col_Len, 5) * Num_Rows * Num_Rows/Distinct_Keys DESC NULLS LAST</pre><div>Parameter :P1: Minimum number of index rows per DISTINCT Key</div><div>Parameter :P2: Selection of indexes excessing given size limit in MB</div>
+WHERE MBytes > :P3
+ORDER BY NVL(Avg_Col_Len, 5) * Num_Rows * Num_Rows/Distinct_Keys DESC NULLS LAST</pre><div>Parameter :P1: Minimum number of index rows per DISTINCT Key</div><div>Parameter :P2: Selection of indexes excessing given size limit in MB</div><div>Parameter :P3: Minimum average size of column(s) in bytes to be worth to compress</div>
