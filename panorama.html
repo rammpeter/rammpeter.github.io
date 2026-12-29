@@ -197,6 +197,13 @@ Use Ctrl-C to stop
                         </td>
                     </tr>
                     <tr>
+                        <td><pre style="display: inline;">PANORAMA_TRUSTED_PROXIES</pre></td>
+                        <td>Comma separated IPs/CIDR ranges of reverse proxies whose `X-Forwarded-For` is trusted for identifying the client IP.<br/>
+                            Used to determine the real client IP address when Panorama is behind reverse proxies (like for https/SSL encryption).<br/>
+                            Relevant only for DOS attack protection mechanisms for the admin login that rely on the client's IP address.
+                        </td>
+                    </tr>
+                    <tr>
                         <td><pre style="display: inline;">PANORAMA_USAGE_INFO_MAX_AGE</pre></td>
                         <td>
                             Maximum age in days for logging records in Usage.log to comply with european GDPR rules.</br>
